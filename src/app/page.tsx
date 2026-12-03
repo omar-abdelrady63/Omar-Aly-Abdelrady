@@ -13,6 +13,7 @@ import { Separator } from "@/components/ui/separator";
 import { profile } from "@/data/profile";
 import { translations } from "@/data/translations";
 import { usePreferences } from "@/lib/preferences";
+import { buildHomeJsonLd, serializeJsonLd } from "@/lib/seo";
 
 // الصفحة الرئيسية: الكسلان والكهف والمشاريع والليلة الكبيرة كلها هنا
 export default function Home() {
@@ -22,6 +23,10 @@ export default function Home() {
   // بنرص السكاشن فوق المشهد الـ 3D عشان الزائر يسكرول ويعيش اللحظة
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildHomeJsonLd()) }}
+      />
       <SceneCanvas />
       <Navbar />
 

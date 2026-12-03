@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx scripts/verify-compatibility.ts && tsx scripts/verify-sloth-dash.ts && tsx scripts/verify-scroll-world.ts"
+    "test": "tsx scripts/verify-compatibility.ts && tsx scripts/verify-sloth-dash.ts && tsx scripts/verify-scroll-world.ts && tsx scripts/verify-seo.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

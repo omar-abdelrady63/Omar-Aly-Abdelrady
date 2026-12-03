@@ -5,6 +5,12 @@ import { CvDrawer } from "@/components/cv/CvDrawer";
 import { profile } from "@/data/profile";
 import { CvPrintHost } from "@/lib/cv-print";
 import { PreferencesSync } from "@/lib/preferences";
+import {
+  buildRootJsonLd,
+  serializeJsonLd,
+  SITE_DESCRIPTION,
+  SITE_URL,
+} from "@/lib/seo";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -53,10 +59,66 @@ export const viewport: Viewport = {
   themeColor: "#06090F",
 };
 
+const defaultTitle = `${profile.name} | ${profile.role}`;
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+
 // العنوان والوصف اللي بيظهروا في جوجل ولما حد يشير اللينك
 export const metadata: Metadata = {
-  title: `${profile.name} | ${profile.role}`,
-  description: `Frontend portfolio for ${profile.name}, ${profile.role}.`,
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: defaultTitle,
+    template: `%s | ${profile.name}`,
+  },
+  description: SITE_DESCRIPTION,
+  applicationName: profile.name,
+  authors: [{ name: profile.name, url: profile.links.github }],
+  creator: profile.name,
+  publisher: profile.name,
+  keywords: [
+    "Full-Stack Web Developer",
+    "React Developer",
+    "Next.js Developer",
+    "TypeScript",
+    "Node.js",
+    "Socket.io",
+    "PHP Laravel",
+    "Python FastAPI",
+    "Remote Software Engineer",
+    "Port Said Egypt",
+    profile.name,
+    profile.arabicName,
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: profile.name,
+    title: defaultTitle,
+    description: SITE_DESCRIPTION,
+    locale: "en_US",
+    alternateLocale: ["ar_EG"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: defaultTitle,
+    description: SITE_DESCRIPTION,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
+  ...(googleVerification
+    ? { verification: { google: googleVerification } }
+    : {}),
 };
 
 const PREPAINT_PREFERENCES_SCRIPT = `(function(){try{var r=document.documentElement;var t=localStorage.getItem("portfolio-theme");if(t==="light"){r.classList.remove("dark");}else{r.classList.add("dark");}var l=localStorage.getItem("portfolio-locale");if(l==="ar"){r.lang="ar";r.dir="rtl";}else{r.lang="en";r.dir="ltr";}}catch(e){}})();`;
@@ -73,6 +135,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <head>
         <script
           dangerouslySetInnerHTML={{ __html: PREPAINT_PREFERENCES_SCRIPT }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(buildRootJsonLd()),
+          }}
         />
       </head>
       <body
