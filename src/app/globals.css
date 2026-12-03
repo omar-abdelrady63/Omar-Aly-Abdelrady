@@ -1,26 +1,300 @@
 @import "tailwindcss";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* الألوان والثيم كله هنا عشان الموقع يطلع شيك في الدارك واللايت */
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-accent-cyan: var(--accent-cyan);
+  --font-sans: var(--font-primary), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --font-heading: var(--font-primary), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --tracking-display: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-body: 0em;
+  --tracking-mono: 0em;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  color-scheme: light;
+  accent-color: #0F766E;
+  scrollbar-color: #94A3B8 #F8FAFC;
+
+  --font-primary: var(--font-jakarta);
+
+  --background: #F8FAFC;
+  --foreground: #0F172A;
+  --surface-elevated: #FFFFFF;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #0F766E;
+  --primary-foreground: #FFFFFF;
+  --secondary: #EFF4F8;
+  --secondary-foreground: #1E293B;
+  --muted: #E8EEF5;
+  --muted-foreground: #334155;
+  --accent: #E2ECF5;
+  --accent-foreground: #0369A1;
+  --accent-cyan: #0369A1;
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+  --border: #CBD5E1;
+  --input: #94A3B8;
+  --ring: #0284C7;
+  --radius: 0.625rem;
+}
+
+.dark {
+  color-scheme: dark;
+  accent-color: #0D9488;
+  scrollbar-color: #52647D #06090F;
+
+  --background: #06090F;
+  --foreground: #F1F5F9;
+  --surface-elevated: #0B111E;
+  --card: #0B111E;
+  --card-foreground: #F1F5F9;
+  --popover: #0B111E;
+  --popover-foreground: #F1F5F9;
+  --primary: #0D9488;
+  --primary-foreground: #06090F;
+  --secondary: #0B111E;
+  --secondary-foreground: #E2E8F0;
+  --muted: #111A2E;
+  --muted-foreground: #94A3B8;
+  --accent: #111A2E;
+  --accent-foreground: #38BDF8;
+  --accent-cyan: #38BDF8;
+  --destructive: #F87171;
+  --destructive-foreground: #06090F;
+  --border: #1E293B;
+  --input: #52647D;
+  --ring: #38BDF8;
+  --radius: 0.625rem;
+}
+
+html[lang="ar"] {
+  --font-primary: var(--font-arabic);
+  --tracking-display: 0em;
+  --tracking-heading: 0em;
+  --tracking-body: 0em;
+}
+
+[lang="ar"] {
+  font-family: var(--font-arabic), var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    letter-spacing: var(--tracking-body);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    letter-spacing: var(--tracking-heading);
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: var(--tracking-display);
+  }
+
+  code,
+  pre,
+  kbd,
+  samp {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--tracking-mono);
+  }
+
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  section[id] {
+    scroll-margin-top: 6rem;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.atmosphere-fallback {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(
+      62% 54% at 72% 46%,
+      rgba(14, 116, 144, 0.14),
+      rgba(226, 236, 245, 0.72) 55%,
+      #f8fafc 100%
+    );
+}
+
+.dark .atmosphere-fallback {
+  background-color: #06090f;
+  background-image:
+    radial-gradient(
+      62% 54% at 72% 46%,
+      rgba(13, 148, 136, 0.2),
+      rgba(11, 17, 30, 0.65) 55%,
+      #06090f 100%
+    );
+}
+
+@keyframes atmosphere-drift {
+  0%,
+  100% {
+    background-position: 0% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes tech-marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes tech-marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .atmosphere-fallback {
+    background-size: 115% 115%;
+    animation: atmosphere-drift 18s ease-in-out infinite;
+  }
+
+  .tech-marquee-track {
+    animation: tech-marquee-left 34s linear infinite;
+  }
+
+  .tech-marquee-track-reverse {
+    animation: tech-marquee-right 38s linear infinite;
+  }
+
+  .tech-marquee-row:hover .tech-marquee-track,
+  .tech-marquee-row:hover .tech-marquee-track-reverse,
+  .tech-marquee-row:focus-within .tech-marquee-track,
+  .tech-marquee-row:focus-within .tech-marquee-track-reverse,
+  .tech-marquee-group[data-paused="true"] .tech-marquee-track,
+  .tech-marquee-group[data-paused="true"] .tech-marquee-track-reverse {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --border: #475569;
+    --muted-foreground: #1E293B;
+  }
+
+  .dark {
+    --border: #64748B;
+    --muted-foreground: #CBD5E1;
+  }
+}
+
+@media (forced-colors: active) {
+  :root,
+  .dark {
+    --background: Canvas;
+    --foreground: CanvasText;
+    --surface-elevated: Canvas;
+    --card: Canvas;
+    --card-foreground: CanvasText;
+    --primary: Highlight;
+    --primary-foreground: HighlightText;
+    --border: ButtonBorder;
+    --ring: Highlight;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* تظبيطات الطباعة عشان الـ CV يطلع مسطرة وميطيرش نص الكلام */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #cv-print-root {
+    display: block !important;
+    width: 100%;
+  }
 }

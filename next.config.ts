@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
 
+// إعدادات Next.js على السريع من غير كلكعة
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  images: {
+    unoptimized: true,
+  },
+  transpilePackages: ["three"],
   turbopack: {
     rules: {
       "*.css": {
