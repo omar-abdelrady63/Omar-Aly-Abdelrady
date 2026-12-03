@@ -60,7 +60,9 @@ export const viewport: Viewport = {
 };
 
 const defaultTitle = `${profile.name} | ${profile.role}`;
-const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const googleVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() ||
+  "KvQNwbdhcvNzy8Jr6elZf1alDRhZguhwU0hrKWRpnLQ";
 
 // العنوان والوصف اللي بيظهروا في جوجل ولما حد يشير اللينك
 export const metadata: Metadata = {
@@ -116,9 +118,9 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
-  ...(googleVerification
-    ? { verification: { google: googleVerification } }
-    : {}),
+  verification: {
+    google: googleVerification,
+  },
 };
 
 const PREPAINT_PREFERENCES_SCRIPT = `(function(){try{var r=document.documentElement;var t=localStorage.getItem("portfolio-theme");if(t==="light"){r.classList.remove("dark");}else{r.classList.add("dark");}var l=localStorage.getItem("portfolio-locale");if(l==="ar"){r.lang="ar";r.dir="rtl";}else{r.lang="en";r.dir="ltr";}}catch(e){}})();`;
